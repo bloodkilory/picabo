@@ -1,37 +1,309 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Picabo 支持 / Support</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picabo — 长截图拼接 · 纯本地处理</title>
+  <meta name="description" content="Picabo 是一款纯本地运行的长图拼接与截图处理工具。支持横竖图不限画幅拼接、智能去重叠自动排序、6 种装饰边框与平滑圆角、离线 OCR 自动打码水印、社媒轮播切图及原图/PDF 导出。">
+  <meta name="theme-color" content="#08080A">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<h1>Picabo</h1>
-<p>一次性拼好多张截图，直接长图拼接，没有拼图画框限制画幅，横向纵向图都能一起拼。也支持边框选择和马赛克，还能处理圆角，能直接导出 PDF 与原图质量图片。</p>
-<p><b>下载：</b><a href="https://apps.apple.com/app/picabo/id6838568466">App Store（iOS）</a> · <a href="https://github.com/bloodkilory/picabo/releases/download/android-v1.0.1/Picabo-1.0.1-release.apk">Android APK（v1.0.1，约 2.4 MB）</a></p>
-<h2>常见问题</h2>
-<p><b>图片会上传吗？</b><br>不会。Picabo 没有联网功能，所有处理都在手机上完成。</p>
-<p><b>为什么只请求“添加到照片”权限？</b><br>选图用的是系统选择器，只有你勾选的图片会交给 Picabo；保存时才需要写入相册的权限。</p>
-<p><b>导出的图片清晰吗？</b><br>可以选择原图质量导出，也可以导出 PDF。</p>
-<h2>联系我们</h2>
-<p>问题反馈和建议请在这里提交：<a href="https://github.com/bloodkilory/picabo/issues">github.com/bloodkilory/picabo/issues</a></p>
+  <div class="aurora" aria-hidden="true"><div class="aurora-mid"></div></div>
 
-<hr>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="Picabo 首页">
+        <img src="assets/icon.webp" alt="Picabo 图标" class="brand-icon" width="30" height="30">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PICABO</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features" data-i18n="navFeatures">核心功能</a>
+        <a href="#privacy" data-i18n="navPrivacy">隐私承诺</a>
+        <a href="#faq" data-i18n="navFaq">常见问题</a>
+        <a href="privacy.html" data-i18n="navPolicy">隐私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://apps.apple.com/app/picabo/id6838568466" target="_blank" rel="noopener noreferrer" class="nav-cta" data-i18n="navDownload">App Store 下载</a>
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+    </div>
+  </header>
 
-<div lang="en">
-<h1>Picabo</h1>
-<p>Stitch many screenshots into one long image at once, with no collage frame limiting the size. Portrait and landscape images can be stitched together. Frames, mosaic redaction and rounded corners are supported, and you can export a PDF or images at original quality.</p>
-<p><b>Download:</b> <a href="https://apps.apple.com/app/picabo/id6838568466">App Store (iOS)</a> · <a href="https://github.com/bloodkilory/picabo/releases/download/android-v1.0.1/Picabo-1.0.1-release.apk">Android APK (v1.0.1, ~2.4 MB)</a></p>
-<h2>FAQ</h2>
-<p><b>Are my images uploaded?</b><br>No. Picabo has no network features. Everything is processed on your phone.</p>
-<p><b>Why does Picabo only ask for "Add to Photos" permission?</b><br>Images are chosen with the system picker, so only the ones you select reach Picabo. Write access is needed only to save results.</p>
-<p><b>Is the export full quality?</b><br>You can export at original quality, or as a PDF.</p>
-<h2>Contact</h2>
-<p>Send feedback and questions here: <a href="https://github.com/bloodkilory/picabo/issues">github.com/bloodkilory/picabo/issues</a></p>
-</div>
-<p class="back"><a href="privacy.html">隐私政策 / Privacy Policy</a></p>
-</main>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="mono">STITCH · 01</span>
+            <span data-i18n="eyebrow">纯本地长截图拼接工具</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="heroTitle">拼成<br>一张<span class="accent-word">长图</span></h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            纵向或横向自由拼接，保留每张图片完整画幅并自动对齐尺寸。智能去除滚动截图的重叠区域与重复状态栏，内置精致边框、平滑圆角、隐私打码、水印及原图与 PDF 导出。
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://apps.apple.com/app/picabo/id6838568466" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span class="btn-primary-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.22-.55 2.89-1.36"/>
+                </svg>
+                <span data-i18n="heroCta">在 App Store 下载</span>
+              </span>
+              <span class="btn-arrow-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
+            </a>
+            <a href="https://github.com/bloodkilory/picabo/releases/download/android-v1.0.1/Picabo-1.0.1-release.apk" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993s-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993s-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/>
+              </svg>
+              <span data-i18n="heroAndroid">下载 Android APK</span>
+            </a>
+            <a href="#features" class="btn-secondary">
+              <span data-i18n="heroSecondary">探索核心功能</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span data-i18n="meta1">无需相册读取权限</span>
+            <span>·</span>
+            <span data-i18n="meta2">不限张数</span>
+            <span>·</span>
+            <span data-i18n="meta3">100% 本地处理</span>
+          </div>
+        </div>
+
+        <div class="stitch-stage" aria-label="Picabo 拼接动画演示">
+          <div class="stitch-stage-bar">
+            <span class="live-tag"><span class="brand-dot" aria-hidden="true"></span> PICABO ENGINE</span>
+            <span id="stageModeLabel">VERTICAL · AUTO ALIGN</span>
+          </div>
+          <div class="stitch-canvas-wrap">
+            <canvas id="stitchCanvas" width="640" height="672"></canvas>
+          </div>
+          <div class="stitch-controls">
+            <div class="seg-switch" role="group" aria-label="拼接方向演示">
+              <button type="button" class="seg-btn active" data-dir="vertical" data-i18n="dirV">纵向拼接</button>
+              <button type="button" class="seg-btn" data-dir="horizontal" data-i18n="dirH">横向拼接</button>
+            </div>
+            <span class="stage-phase-label" id="phaseText" data-i18n="phaseAlign">自动对齐画幅</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Showcase -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="featKicker">CORE CAPABILITIES</span>
+            <h2 class="section-title" data-i18n="featTitle">不止拼长图，每一步都恰到好处</h2>
+          </div>
+          <p class="section-sub" data-i18n="featSub">
+            从聊天记录、操作步骤教程到证件正反面合拼，把常用的后处理收进一套干净顺手的界面里。
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="feature-list" role="tablist" aria-label="核心功能切换">
+            <button type="button" class="feature-item active" role="tab" aria-selected="true" data-shot="long">
+              <div class="feature-item-top">
+                <span class="feature-num">01</span>
+                <h3 data-i18n="f1Title">不限画幅长图与智能去重叠</h3>
+              </div>
+              <p data-i18n="f1Desc">没有拼图画框限制，横竖图片自由混拼。自动识别连续滚动截图的重叠部分和重复状态栏，选图顺序打乱也能自动排正，还支持一键加 1、2、3 步骤序号。</p>
+            </button>
+
+            <button type="button" class="feature-item" role="tab" aria-selected="false" data-shot="border">
+              <div class="feature-item-top">
+                <span class="feature-num">02</span>
+                <h3 data-i18n="f2Title">6 种装饰边框样式与预设</h3>
+              </div>
+              <p data-i18n="f2Desc">邮票、花边、胶片、票根、画框、缝线六种装饰样式，严格作用于边框区域，绝不裁切图片内容；支持自由开关图片间留白、调节宽度与场景一键预设。</p>
+            </button>
+
+            <button type="button" class="feature-item" role="tab" aria-selected="false" data-shot="corner">
+              <div class="feature-item-top">
+                <span class="feature-num">03</span>
+                <h3 data-i18n="f3Title">连续曲率平滑圆角</h3>
+              </div>
+              <p data-i18n="f3Desc">采用接近系统图标的平滑圆角曲线，拒绝生硬拐点。支持整体外框圆角与单图四角同步跟随，搭配机械阻尼旋钮直观微调。</p>
+            </button>
+
+            <button type="button" class="feature-item" role="tab" aria-selected="false" data-shot="redact">
+              <div class="feature-item-top">
+                <span class="feature-num">04</span>
+                <h3 data-i18n="f4Title">本地 OCR 自动打码与标注</h3>
+              </div>
+              <p data-i18n="f4Desc">支持离线自动识别身份证号、手机号与邮箱一键打码，也可手动框选马赛克或涂黑，搭配箭头、方框、局部高亮与文字标签，轻点即可删除单条。</p>
+            </button>
+
+            <button type="button" class="feature-item" role="tab" aria-selected="false" data-shot="watermark">
+              <div class="feature-item-top">
+                <span class="feature-num">05</span>
+                <h3 data-i18n="f5Title">证件合拼与防盗水印</h3>
+              </div>
+              <p data-i18n="f5Desc">将证件正反面合拼为一张高清图或单页 PDF，全图平铺斜向文字水印，内置「仅供办理业务使用」「仅供身份验证」「复印无效」快捷词。</p>
+            </button>
+          </div>
+
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="assets/shot-long.webp" alt="Picabo 长图拼接与步骤序号预览" class="active" data-shot-img="long" width="560" height="1215">
+                <img src="assets/shot-border.webp" alt="Picabo 边框样式与刻度滑杆预览" data-shot-img="border" loading="lazy" width="560" height="1215">
+                <img src="assets/shot-corner.webp" alt="Picabo 平滑圆角旋钮预览" data-shot-img="corner" loading="lazy" width="560" height="1215">
+                <img src="assets/shot-redact.webp" alt="Picabo 证件隐私马赛克打码预览" data-shot-img="redact" loading="lazy" width="560" height="1215">
+                <img src="assets/shot-watermark.webp" alt="Picabo 防盗水印与证件拼合预览" data-shot-img="watermark" loading="lazy" width="560" height="1215">
+              </div>
+            </div>
+            <p class="phone-caption" id="shotCaption" data-i18n="capLong">多图长截图全景 · 自动标注步骤序号</p>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h4 data-i18n="c1Title">原图质量与 PDF 导出</h4>
+            <p data-i18n="c1Desc">提供原图、高清、标准、小图四档出图，支持透明圆角 PNG 与单页 PDF 导出分享。</p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h4 data-i18n="c2Title">适配 iPad 与 iPhone Duo 折叠屏</h4>
+            <p data-i18n="c2Desc">大屏与展开态自动切换双栏工作台，左侧编辑画布、右侧全局缩略预览与参数面板同步联动。</p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/></svg>
+            </div>
+            <h4 data-i18n="c3Title">自定义照片模糊底纹</h4>
+            <p data-i18n="c3Desc">除精选纯色底纹外，可任选一张照片生成无接缝的柔和模糊色块作为背景。</p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h4 data-i18n="c4Title">支持 9 种界面语言</h4>
+            <p data-i18n="c4Desc">完整适配简体中文、繁体中文、英语、日语、韩语、西语、德语、法语与葡萄牙语。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <div class="container">
+        <div class="privacy-card">
+          <div class="privacy-top">
+            <div>
+              <span class="section-kicker" data-i18n="privKicker">ON-DEVICE PRIVACY</span>
+              <h2 class="section-title" data-i18n="privTitle">你的照片，永远只留在你的手机上</h2>
+              <p data-i18n="privDesc">
+                无论是聊天记录、转账凭证还是个人证件，Picabo 所有拼接、OCR 自动打码、加水印与导出均 100% 在设备本地完成，零图片上传，无需注册登录，没有广告和第三方统计。
+              </p>
+            </div>
+            <a href="privacy.html" class="btn-outline" data-i18n="privBtn">阅读完整隐私政策 →</a>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-val">0 KB</div>
+              <div class="metric-label" data-i18n="m1Label">零图片上传</div>
+              <div class="metric-desc" data-i18n="m1Desc">所有图像处理与 OCR 识别均在设备本地运行，不向任何服务器上传照片或使用记录。</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">0 SDK</div>
+              <div class="metric-label" data-i18n="m2Label">无广告无追踪</div>
+              <div class="metric-desc" data-i18n="m2Desc">仅依赖系统原生框架，无账号体系、无第三方分析 SDK，不采集设备标识与位置信息。</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val" data-i18n="m3Val">仅所选</div>
+              <div class="metric-label" data-i18n="m3Label">最小化相册权限</div>
+              <div class="metric-desc" data-i18n="m3Desc">通过系统照片选择器读图，无法浏览整个相册；保存成品时仅申请「添加到照片」写入权限。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Contact -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="faqKicker">SUPPORT &amp; FAQ</span>
+            <h2 class="section-title" data-i18n="faqTitle">常见问题与技术支持</h2>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary data-i18n="q1">图片会上传到云端服务器吗？</summary>
+              <div class="faq-body" data-i18n="a1">不会。Picabo 所有拼接、去重叠、离线 OCR 自动打码、水印和导出都在你的设备本地完成，绝不上传任何图片。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q2">为什么只请求「添加到照片」权限？</summary>
+              <div class="faq-body" data-i18n="a2">选图使用的是系统照片选择器，只有你主动勾选的照片才会临时交给 Picabo 处理，App 无法读取相册里的其他照片；仅在保存成品图片到相册时才需要写入权限。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q3">连续截屏时选图顺序乱了怎么办？</summary>
+              <div class="faq-body" data-i18n="a3">在纵向拼接状态下，Picabo 会自动检测同尺寸截图之间的重叠区域，点击去重叠即可自动去除重复内容与状态栏，同时把打乱的顺序恢复为正确的滚动顺序，并支持一键还原。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q4">导出的图片清晰吗？支持导出 PDF 吗？</summary>
+              <div class="faq-body" data-i18n="a4">支持原图、高清、标准、小图四档质量。直角图输出高品质 JPEG，带圆角或镂空边框的图自动输出无损透明 PNG；也可以直接导出单页 PDF 并存入「文件」或分享给其他应用。</div>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="q5">需要登录账号或按月订阅吗？</summary>
+              <div class="faq-body" data-i18n="a5">不需要。Picabo 无账号系统、无广告、无周期性订阅；基础拼接免费使用，iOS 高级装饰与 PDF 导出支持一次买断升级 Pro。</div>
+            </details>
+          </div>
+
+          <aside class="contact-card">
+            <h3 data-i18n="contactTitle">联系我们</h3>
+            <p data-i18n="contactDesc">如果你在使用 Picabo 时遇到问题、有新功能建议，或需要技术支持，欢迎随时发送邮件联系开发者。</p>
+            <div class="email-box">
+              <a href="mailto:bloodkilory@gmail.com">bloodkilory@gmail.com</a>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="copyBtn">复制</button>
+            </div>
+            <p class="contact-note" data-i18n="contactNote">反馈问题时可顺带说明设备型号与系统版本，有助于更快定位。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Picabo. <span data-i18n="rights">保留所有权利。</span></div>
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/picabo/id6838568466" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="https://github.com/bloodkilory/picabo/releases/tag/android-v1.0.1" target="_blank" rel="noopener noreferrer">Android APK</a>
+        <a href="privacy.html" data-i18n="navPolicy">隐私政策</a>
+        <a href="mailto:bloodkilory@gmail.com">bloodkilory@gmail.com</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="icp-link">京ICP备2026062899号-2A</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
